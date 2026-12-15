@@ -1,45 +1,55 @@
-# Aryamanironman.github.io
+# Aryaman Sharma · Off the Shelf
 
-A single-page interactive love-letter-turned-website — "Would you like to go on a date with me, Miss Radha?"
+Main portfolio: https://aryamanironman.github.io/
+Mirror: https://aryaman-archive.vercel.app
 
-## Overview
+A single-screen portfolio built as a shelf of 28 shrink-wrapped project boxes: 26 public GitHub repositories plus two local builds. The active box turns out in 3D to show its cover, the whole shelf reflects on the glossy floor beneath it, and opening a cover grows it into a full dossier.
 
-A playful, heartfelt page with a mischievous twist: the **No button runs away** every time you try to hover over it. Keep clicking it and sweet messages float across the screen. Eventually everything falls away and a thank-you message appears.
+## Run
+
+```bash
+npm install
+npm run dev -- --host 0.0.0.0 --port 4180      # development, any device on the network
+npm run build
+npm run preview -- --host 0.0.0.0 --port 4180  # production preview, phone + desktop
+```
 
 ## Features
 
-- **Elusive No button** — jumps to a random position whenever the cursor approaches it, with a minimum escape distance of 1/3 of the container
-- **Progressive text messages** — each escape triggers a new floating message cycling through 11 unique texts
-- **Collision detection** — ensures the button never teleports on top of other elements
-- **Yes → animation cascade** — clicking Yes triggers a 5-second fall animation on all elements before revealing the thank-you message
-- **Floating text** — absolute-positioned messages fade in with randomized placement
-- **Neon glow text** — CSS `@keyframes animate` gives the date request a pulsing pink neon text-shadow effect
-- **Responsive** — button sizes and font scale down gracefully on mobile
+- **Loading screen:** shelf-themed loader with 28 mini book spines filling, percent counter and a ReactBits ShinyText title, preloading the photo, covers and fonts
+- **Scroll-driven book opening:** hardcover "Off the Shelf" cover with your LinkedIn photo → scroll rotates the book in 3D → back cover with About me → scroll again lifts the book away and reveals the project shelf
+- **Physical hardcover:** 3D book box with cloth-textured boards, spine slab with bands + vertical title, page-block edges on three sides, hinge groove, endpaper bookplate glimpsed mid-turn, ribbon bookmark and idle float
+- **Expanded About Me back cover:** three-paragraph bio, quick facts (based / study / next), stats, contact links and FULL BIO, all sized to fit desktop, phone and landscape
+- **Book soundscape:** page-turn swishes at turn beats, quiet paper rustle while scrolling, landing thump + chime, shelf-reveal chord, loader sparkle chime, spine-hover ticks, plus the existing shelf tok, dossiers, theme and copy sounds
+- **Book controls:** glass step rail (01 COVER / 02 ABOUT / 03 SHELF), scroll hints, back-cover contact links, FULL BIO opens the About sheet; click the logo in the shelf to return to the book
 
-## Tech Stack
+- **Glass UI:** floating frosted-glass top bar, category capsule, caption card over the reflection, arrows, footer pill, tooltip, dossier and About sheets (backdrop blur over the shelf), glass buttons and chips
+- **Smooth motion:** staggered load-in, softer shelf spring (gliding between builds), eased wheel scrolling, smooth theme/color transitions, custom ring cursor
+- **Curved 3D shelf + mirror floor:** boxes ride along a cylindrical arc that tightens and ripples in a travelling wave as you scroll, with 84 mirrored tapes tracking every transform live and fading into the floor
+- **Dossiers:** description, metrics, stack tags, live/code links and a COPY LINK button (deep link `#project-id`)
+- **About / Contact sheet:** bio, focus areas, UTS education, IBIS award, ID card, email, GitHub and LinkedIn
+- **Light / dark themes:** toggle in the top bar, persisted, defaults to system preference, no flash on load
+- **Sound effects:** synthesised Web Audio palette (wooden shelf tok, paper slide + chime, marimba pluck, theme pair, shuffle arp, copy bell) with a mute toggle; unlocks on first touch for iOS
+- **Click sparks:** ReactBits ClickSpark burst on every click (respects reduced motion)
+- **Spine hover tooltip + lifted spine** on desktop
+- **Keyboard:** ← / → browse, Enter open, Esc close, R random, T theme, M mute, A about
+- **Phone ready:** touch drag, swipe hint, safe-area insets, 320px support, landscape layout, PWA manifest + icons, Add to Home Screen
+- **Sharing:** Open Graph / Twitter image and metadata (`public/og.png`)
 
-- **Vanilla HTML/CSS/JS** — zero dependencies, runs in any browser
-- **CSS animations** — `fall` keyframe for the click sequence, `animate` for neon text
-- **No build step** — open `index.html` directly
+## Stack
 
-## How It Works
+- Vite + React 19 + TypeScript
+- ReactBits components fetched live from reactbits.dev: `Noise`, `BlurText`, `ClickSpark`
+- Instrument Serif + Inter Tight + IBM Plex Mono via Google Fonts
+- Web Audio API for all sound effects (no audio assets)
+- Real screenshots in `public/projects/` (LinkedIn launch kit + live-demo captures)
 
-1. The page loads with "Would you like to go on a date with me Miss Radha?" in neon pink, a cute image, and two buttons
-2. Hovering the "No" button triggers a `mouseover` handler that calculates a new position at least `containerHeight/3` away from the current position in both axes
-3. Each escape appends a new floating text element from the `texts` array, positioned randomly without overlapping previous messages
-4. Clicking "Yes" adds the `.fall` class to all elements — they animate off-screen over 5 seconds, then the thank-you message appears
-5. Clicking "No" on mobile (no hover) is still required, but the button can be tapped normally
+## Structure
 
-## Setup
-
-```bash
-# Open directly in browser
-open index.html
-
-# Or serve locally
-npx serve .
-```
-
-## Note
-
-This was a personal project made with a very specific someone in mind. It's public so the story lives online — not because it's meant to be a template.
+- `src/data/projects.ts`: all 28 builds, metrics, stack tags and links
+- `src/App.tsx`: shelf 3D engine, mirror stage, caption, tabs, cursor, tooltip, theme and sound controls
+- `src/components/CoverArt.tsx`: box cover, spine and poster artwork (typographic plate fallback when no screenshot)
+- `src/components/DetailSheet.tsx`: project dossier dialog, copy link
+- `src/components/AboutSheet.tsx`: about / contact sheet and ID card
+- `src/lib/sound.ts`: synthesised sound effects
+- `scripts/qa.py`: Playwright screenshots and QA checks (`shots/`)
